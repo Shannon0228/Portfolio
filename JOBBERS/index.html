@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ong Min Hao | Financial Technology Professional</title>
+  <link rel="icon" type="image/x-icon" href="/static/favicon.ico" />
+
+  <!-- Tailwind & Feather Icons -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/feather-icons"></script>
+
+  <!-- Tailwind colors extension -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: { 500: '#2563eb' },
+            secondary: { 500: '#7c3aed' }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Unified Font -->
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700;800&display=swap');
+
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background: linear-gradient(135deg, #f9f9ff 0%, #f0f4ff 100%);
+      color: #111827; /* gray-900 */
+    }
+
+    /* Gradient helpers */
+    .gradient-text {
+      background: linear-gradient(90deg, #8b5cf6 0%, #60a5fa 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .gradient-bg { background: linear-gradient(135deg, #2563eb, #7c3aed); }
+    .gradient-bg-reverse { background: linear-gradient(135deg, #7c3aed, #2563eb); }
+    .gradient-border { position: relative; }
+    .gradient-border::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 12px;
+      padding: 2px;
+      background: linear-gradient(135deg, #2563eb, #7c3aed);
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    /* Hero overlay */
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(60% 60% at 20% 20%, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0) 60%),
+        radial-gradient(50% 50% at 80% 70%, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0) 65%),
+        linear-gradient(180deg, rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.05));
+    }
+    .text-white-shadow { color: #fff; text-shadow: 0 2px 4px rgba(0,0,0,.4); }
+
+    /* Fixed navigation styling */
+    .site-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+      backdrop-filter: saturate(180%) blur(10px);
+      background: rgba(255,255,255,.85);
+      border-bottom: 1px solid rgba(0,0,0,.06);
+    }
+
+    /* Small util for pill badges */
+    .skill-badge { background: #f3f4f6; color: #374151; font-weight: 600; }
+
+    /* Brand logo wrappers */
+    .brand-logo { width: 48px; height: 48px; display: inline-flex; align-items: center; justify-content: center; }
+    .brand-logo img, .brand-logo svg { width: 48px; height: 48px; display: block; object-fit: contain; }
+  </style>
+</head>
+
+<body>
+  <!-- Navigation (Fixed) -->
+  <nav class="site-nav shadow-sm">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-16">
+        <div class="flex items-center">
+          <span class="text-xl font-extrabold text-primary-500 tracking-tight">Ong Min Hao</span>
+        </div>
+        <div class="hidden md:flex items-center space-x-8">
+          <a href="#about" class="text-gray-700 hover:text-primary-500 transition">About</a>
+          <a href="#experience" class="text-gray-700 hover:text-primary-500 transition">Experience</a>
+          <a href="#education" class="text-gray-700 hover:text-primary-500 transition">Education</a>
+          <a href="#skills" class="text-gray-700 hover:text-primary-500 transition">Skills</a>
+          <a href="#contact" class="text-gray-700 hover:text-primary-500 transition">Contact</a>
+        </div>
+        <div class="md:hidden flex items-center">
+          <button id="menuBtn" class="text-gray-700 hover:text-primary-500"><i data-feather="menu"></i></button>
+        </div>
+      </div>
+    </div>
+    <!-- Mobile menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-white/95 border-t">
+      <div class="px-2 pt-2 pb-3 space-y-1">
+        <a href="#about" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-primary-500 hover:bg-gray-50">About</a>
+        <a href="#experience" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-primary-500 hover:bg-gray-50">Experience</a>
+        <a href="#education" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-primary-500 hover:bg-gray-50">Education</a>
+        <a href="#skills" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-primary-500 hover:bg-gray-50">Skills</a>
+        <a href="#contact" class="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:text-primary-500 hover:bg-gray-50">Contact</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Spacer so content isn’t hidden behind fixed nav -->
+  <div class="h-16"></div>
+
+  <!-- Availability Banner -->
+  <div class="bg-yellow-100 border-l-4 border-yellow-500 text-yellow-800 p-4">
+    <div class="max-w-6xl mx-auto flex items-center">
+      <i data-feather="alert-circle" class="mr-2"></i>
+      <p class="font-semibold">Notice: Available for opportunities starting February&nbsp;2026</p>
+    </div>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="relative overflow-hidden gradient-bg text-white">
+    <div class="hero-overlay"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-24 relative z-10">
+      <div class="flex flex-col md:flex-row items-center">
+        <div class="md:w-1/2 mb-12 md:mb-0">
+          <h1 class="text-5xl md:text-6xl font-extrabold mb-5 tracking-tight text-white-shadow">ONG MIN HAO</h1>
+          <h2 class="text-2xl md:text-3xl font-semibold mb-6 text-white/95">FINANCIAL TECHNOLOGY PROFESSIONAL</h2>
+          <p class="text-lg md:text-xl mb-10 max-w-xl leading-relaxed text-white/90">Revolutionizing finance through technology and practical market insight.</p>
+          <div class="flex flex-col sm:flex-row gap-4 mb-10">
+            <a href="#contact" class="bg-white text-primary-500 px-7 py-4 rounded-xl font-bold hover:bg-gray-50 transition-all duration-300 transform hover:-translate-y-1 shadow-lg hover:shadow-xl">
+              Let's Connect <i data-feather="chevrons-right" class="ml-2 inline"></i>
+            </a>
+            <a href="#experience" class="bg-transparent border-2 border-white px-7 py-4 rounded-xl font-bold hover:bg-white hover:text-primary-500 transition-all duration-300 transform hover:-translate-y-1 shadow-lg hover:shadow-xl">
+              Explore Journey <i data-feather="chevron-down" class="ml-2 inline"></i>
+            </a>
+          </div>
+          <div class="flex items-center space-x-6 text-white/95">
+            <div class="flex items-center">
+              <span class="w-3.5 h-3.5 rounded-full bg-green-400 mr-2 animate-pulse"></span>
+              <span class="font-semibold">Available&nbsp;2026</span>
+            </div>
+            <div class="h-6 w-px bg-white/30"></div>
+            <div class="flex items-center">
+              <span class="w-8 h-8 rounded-full gradient-bg-reverse inline-flex items-center justify-center mr-2 align-middle">
+                <i data-feather="award" class="w-4 h-4 text-white"></i>
+              </span>
+              <span class="font-semibold">President’s List (every semester)</span>
+            </div>
+            <div class="h-6 w-px bg-white/30"></div>
+            <div class="flex items-center">
+              <span class="w-8 h-8 rounded-full gradient-bg inline-flex items-center justify-center mr-2 align-middle">
+                <i data-feather="trending-up" class="w-4 h-4 text-white"></i>
+              </span>
+              <span class="font-semibold">GPA 3.94 (cumulative)</span>
+            </div>
+          </div>
+        </div>
+        <div class="md:w-1/2 flex justify-center relative">
+          <div class="w-72 h-72 md:w-96 md:h-96 bg-white rounded-3xl shadow-2xl overflow-hidden border-8 border-white">
+            <!-- Your fintech image on your PC -->
+            <img
+              src="file:///C:/Users/Shannon04/Desktop/CODING/JOBBERS/FT3.jpg"
+              alt="Fintech themed illustration"
+              class="w-full h-full object-cover"
+            />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="py-24 relative overflow-hidden bg-gradient-to-br from-gray-50 to-blue-50">
+    <div class="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-blue-100 to-transparent opacity-20 -z-1"></div>
+    <div class="absolute -right-40 -top-40 w-80 h-80 rounded-full gradient-bg opacity-10 filter blur-3xl"></div>
+    <div class="absolute -left-40 -bottom-40 w-80 h-80 rounded-full gradient-bg-reverse opacity-10 filter blur-3xl"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-20">
+        <h2 class="text-4xl font-bold mb-6"><span class="gradient-text">ABOUT ME</span></h2>
+        <div class="w-24 h-1.5 gradient-bg mx-auto rounded-full mb-8"></div>
+        <p class="text-xl text-gray-600 max-w-3xl mx-auto">Vision-driven fintech student with strong corporate finance foundations and hands-on ops experience.</p>
+      </div>
+      <div class="flex flex-col lg:flex-row gap-12">
+        <!-- Profile / Summary -->
+        <div class="lg:w-1/2">
+          <div class="gradient-border p-8 rounded-xl bg-white shadow-md">
+            <h3 class="text-2xl font-bold mb-6 gradient-text">Professional Profile</h3>
+            <div class="space-y-6">
+              <div class="flex items-center">
+                <div class="w-16 h-16 rounded-full gradient-bg flex items-center justify-center mr-6">
+                  <i data-feather="user" class="w-6 h-6 text-white"></i>
+                </div>
+                <div>
+                  <h4 class="font-bold text-lg">Financial Technology Specialist</h4>
+                  <p class="text-gray-600">Universiti Tunku Abdul Rahman (UTAR)</p>
+                </div>
+              </div>
+              <p class="text-gray-700 leading-relaxed">President’s List every semester (≥3.85 each semester). Recognized for excellence in financial technology applications, market analysis, and process automation.
+              </p>
+              <div class="grid grid-cols-2 gap-4">
+                <div class="bg-blue-50 p-4 rounded-lg">
+                  <div class="text-3xl font-bold gradient-text mb-1">3.94</div>
+                  <div class="text-sm text-gray-600">Cumulative GPA</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Key Attributes -->
+        <div class="lg:w-1/2">
+          <div class="gradient-border p-8 rounded-xl bg-white shadow-md">
+            <h3 class="text-2xl font-bold mb-6 gradient-text">Core Competencies</h3>
+            <div class="mb-8">
+              <h4 class="font-bold mb-4 flex items-center"><span class="w-4 h-4 rounded-full gradient-bg mr-3"></span>Personal Attributes</h4>
+              <div class="grid grid-cols-2 gap-4">
+                <div class="flex items-center bg-blue-50 px-4 py-3 rounded-lg">
+                  <div class="w-8 h-8 rounded-full gradient-bg flex items-center justify-center mr-3">
+                    <i data-feather="zap" class="w-4 h-4 text-white"></i>
+                  </div>
+                  <span>Adaptability</span>
+                </div>
+                <div class="flex items-center bg-purple-50 px-4 py-3 rounded-lg">
+                  <div class="w-8 h-8 rounded-full gradient-bg flex items-center justify-center mr-3">
+                    <i data-feather="users" class="w-4 h-4 text-white"></i>
+                  </div>
+                  <span>Leadership</span>
+                </div>
+                <div class="flex items-center bg-indigo-50 px-4 py-3 rounded-lg">
+                  <div class="w-8 h-8 rounded-full gradient-bg flex items-center justify-center mr-3">
+                    <i data-feather="compass" class="w-4 h-4 text-white"></i>
+                  </div>
+                  <span>Initiative</span>
+                </div>
+                <div class="flex items-center bg-pink-50 px-4 py-3 rounded-lg">
+                  <div class="w-8 h-8 rounded-full gradient-bg flex items-center justify-center mr-3">
+                    <i data-feather="book" class="w-4 h-4 text-white"></i>
+                  </div>
+                  <span>Learning</span>
+                </div>
+              </div>
+            </div>
+            <div>
+              <h4 class="font-bold mb-4 flex items-center"><span class="w-4 h-4 rounded-full gradient-bg mr-3"></span>Key Achievements</h4>
+              <div class="space-y-4">
+                <div class="flex items-start">
+                  <div class="w-8 h-8 rounded-full gradient-bg flex items-center justify-center mr-4 mt-1 flex-shrink-0">
+                    <i data-feather="award" class="w-4 h-4 text-white"></i>
+                  </div>
+                  <div>
+                    <h5 class="font-bold">President's List Honors</h5>
+                    <p class="text-gray-600">Achieved ≥3.85 GPA every semester</p>
+                  </div>
+                </div>
+                <div class="flex items-start">
+                  <div class="w-8 h-8 rounded-full gradient-bg flex items-center justify-center mr-4 mt-1 flex-shrink-0">
+                    <i data-feather="star" class="w-4 h-4 text-white"></i>
+                  </div>
+                  <div>
+                    <h5 class="font-bold">Bursa Inter-Varsity Stock Challenge (BISC)</h5>
+                    <p class="text-gray-600">Led team to develop equity research and valuation models</p>
+                  </div>
+                </div>
+                <div class="flex items-start">
+                  <div class="w-8 h-8 rounded-full gradient-bg flex items-center justify-center mr-4 mt-1 flex-shrink-0">
+                    <i data-feather="briefcase" class="w-4 h-4 text-white"></i>
+                  </div>
+                  <div>
+                    <h5 class="font-bold">NXP Internship</h5>
+                    <p class="text-gray-600">Built Power Query/VBA tools; improved workflow efficiency by ~40%</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Experience Section -->
+  <section id="experience" class="py-24 bg-white relative overflow-hidden">
+    <div class="absolute top-0 left-0 w-full h-32 -translate-y-full">
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0,0 L1440,0 L1440,120 C1200,0 600,120 0,120 Z" fill="#ffffff"></path></svg>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-20">
+        <h2 class="text-4xl font-bold mb-6"><span class="gradient-text">PROFESSIONAL JOURNEY</span></h2>
+        <div class="w-24 h-1.5 gradient-bg mx-auto rounded-full mb-8"></div>
+        <p class="text-xl text-gray-600 max-w-3xl mx-auto">My path through the fintech landscape has been marked by ownership, rigor, and collaboration.</p>
+      </div>
+
+      <div class="grid grid-cols-1 gap-12">
+        <!-- NXP Experience -->
+        <div class="gradient-border p-8 rounded-xl bg-white shadow-lg">
+          <div class="flex flex-col lg:flex-row lg:justify-between lg:items-center mb-8">
+            <div class="mb-4 lg:mb-0 flex items-center">
+              <div class="brand-logo mr-4" aria-hidden="true">
+                <!-- Replaced inline SVG with provided image path -->
+                <img src="file:///C:/Users/Shannon04/Desktop/CODING/JOBBERS/NXP.png" alt="NXP logo" />
+              </div>
+              <div>
+                <h3 class="text-2xl font-bold">NXP Malaysia Sdn&nbsp;Bhd</h3>
+                <p class="text-gray-600">Accounting Entity Department&nbsp;|&nbsp;Financial Analysis Intern</p>
+              </div>
+            </div>
+            <div class="gradient-bg text-white px-6 py-2 rounded-full text-sm font-bold">Feb 2025 – Jun 2025</div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="flex items-start">
+              <div class="w-8 h-8 rounded-full gradient-bg flex items-center justify-center mr-4 mt-1 flex-shrink-0"><i data-feather="bar-chart-2" class="w-4 h-4 text-white"></i></div>
+              <div>
+                <h4 class="font-bold text-lg mb-2">Financial Analysis</h4>
+                <p class="text-gray-600">Executed SAP-based tasks (WHT compliance, journals, treasury) with 100% accuracy.</p>
+              </div>
+            </div>
+            <div class="flex items-start">
+              <div class="w-8 h-8 rounded-full gradient-bg flex items-center justify-center mr-4 mt-1 flex-shrink-0"><i data-feather="file-text" class="w-4 h-4 text-white"></i></div>
+              <div>
+                <h4 class="font-bold text-lg mb-2">Process Documentation</h4>
+                <p class="text-gray-600">Created 20+ reports supporting global finance restructuring and CoE transitions.</p>
+              </div>
+            </div>
+            <div class="flex items-start">
+              <div class="w-8 h-8 rounded-full gradient-bg flex items-center justify-center mr-4 mt-1 flex-shrink-0"><i data-feather="cpu" class="w-4 h-4 text-white"></i></div>
+              <div>
+                <h4 class="font-bold text-lg mb-2">Automation Tools</h4>
+                <p class="text-gray-600">Built Excel + Power Query/VBA utilities; improved workflows by ~40%.</p>
+              </div>
+            </div>
+            <div class="flex items-start">
+              <div class="w-8 h-8 rounded-full gradient-bg flex items-center justify-center mr-4 mt-1 flex-shrink-0"><i data-feather="users" class="w-4 h-4 text-white"></i></div>
+              <div>
+                <h4 class="font-bold text-lg mb-2">Strategic Collaboration</h4>
+                <p class="text-gray-600">Worked with CFO office on planning cadence and sector trend tracking.</p>
+              </div>
+            </div>
+          </div>
+          <div class="mt-8 pt-6 border-t border-gray-100">
+            <div class="flex flex-wrap gap-3">
+              <span class="skill-badge px-4 py-2 rounded-full">SAP ERP</span>
+              <span class="skill-badge px-4 py-2 rounded-full">Power Query</span>
+              <span class="skill-badge px-4 py-2 rounded-full">Financial Modeling</span>
+              <span class="skill-badge px-4 py-2 rounded-full">VBA</span>
+              <span class="skill-badge px-4 py-2 rounded-full">Process Optimization</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- PayNet Experience -->
+        <div class="gradient-border p-8 rounded-xl bg-white shadow-lg">
+          <div class="flex flex-col lg:flex-row lg:justify-between lg:items-center mb-8">
+            <div class="mb-4 lg:mb-0 flex items-center">
+              <div class="brand-logo mr-4" aria-hidden="true">
+                <!-- Replaced inline SVG with provided image path -->
+                <img src="file:///C:/Users/Shannon04/Desktop/CODING/JOBBERS/PayNet.png" alt="PayNet logo" />
+              </div>
+              <div>
+                <h3 class="text-2xl font-bold">PayNet Digital Campus&nbsp;3.0</h3>
+                <p class="text-gray-600">Merchant Team Leader</p>
+              </div>
+            </div>
+            <div class="gradient-bg text-white px-6 py-2 rounded-full text-sm font-bold">Jan 2024 – Dec 2024</div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="flex items-start">
+              <div class="w-8 h-8 rounded-full gradient-bg flex items-center justify-center mr-4 mt-1 flex-shrink-0"><i data-feather="shopping-bag" class="w-4 h-4 text-white"></i></div>
+              <div>
+                <h4 class="font-bold text-lg mb-2">Merchant Engagement</h4>
+                <p class="text-gray-600">Onboarded 10+ merchants with digital payment soundboxes.</p>
+              </div>
+            </div>
+            <div class="flex items-start">
+              <div class="w-8 h-8 rounded-full gradient-bg flex items-center justify-center mr-4 mt-1 flex-shrink-0"><i data-feather="database" class="w-4 h-4 text-white"></i></div>
+              <div>
+                <h4 class="font-bold text-lg mb-2">Data Acquisition</h4>
+                <p class="text-gray-600">Secured 100+ merchant IDs for competition participation.</p>
+              </div>
+            </div>
+            <div class="flex items-start">
+              <div class="w-8 h-8 rounded-full gradient-bg flex items-center justify-center mr-4 mt-1 flex-shrink-0"><i data-feather="dollar-sign" class="w-4 h-4 text-white"></i></div>
+              <div>
+                <h4 class="font-bold text-lg mb-2">Sales Performance</h4>
+                <p class="text-gray-600">Drove RM 200+ in sales through a self-managed funfair event.</p>
+              </div>
+            </div>
+            <div class="flex items-start">
+              <div class="w-8 h-8 rounded-full gradient-bg flex items-center justify-center mr-4 mt-1 flex-shrink-0"><i data-feather="message-square" class="w-4 h-4 text-white"></i></div>
+              <div>
+                <h4 class="font-bold text-lg mb-2">Stakeholder Communication</h4>
+                <p class="text-gray-600">Direct engagement with PayNet leadership team.</p>
+              </div>
+            </div>
+          </div>
+          <div class="mt-8 pt-6 border-t border-gray-100">
+            <div class="flex flex-wrap gap-3">
+              <span class="skill-badge px-4 py-2 rounded-full">Merchant Acquisition</span>
+              <span class="skill-badge px-4 py-2 rounded-full">Digital Payments</span>
+              <span class="skill-badge px-4 py-2 rounded-full">Event Management</span>
+              <span class="skill-badge px-4 py-2 rounded-full">Stakeholder Engagement</span>
+              <span class="skill-badge px-4 py-2 rounded-full">Sales Strategy</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bursa Stock Challenge -->
+        <div class="gradient-border p-8 rounded-xl bg-white shadow-lg">
+          <div class="flex flex-col lg:flex-row lg:justify-between lg:items-center mb-8">
+            <div class="mb-4 lg:mb-0 flex items-center">
+              <div class="brand-logo mr-4" aria-hidden="true">
+                <!-- Replaced inline SVG with provided image path -->
+                <img src="file:///C:/Users/Shannon04/Desktop/CODING/JOBBERS/Bursa_Malaysia_Logo_Colour.png" alt="Bursa Malaysia logo" />
+              </div>
+              <div>
+                <h3 class="text-2xl font-bold">Bursa Inter-Varsity Stock Challenge (BISC) 2025</h3>
+                <p class="text-gray-600">Team Leader &amp; Lead Analyst</p>
+              </div>
+            </div>
+            <div class="gradient-bg text-white px-6 py-2 rounded-full text-sm font-bold">Aug 2025 – Present</div>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="flex items-start">
+              <div class="w-8 h-8 rounded-full gradient-bg flex items-center justify-center mr-4 mt-1 flex-shrink-0"><i data-feather="file-text" class="w-4 h-4 text-white"></i></div>
+              <div>
+                <h4 class="font-bold text-lg mb-2">Equity Research</h4>
+                <p class="text-gray-600">Produced investment theses with catalyst/risk analysis.</p>
+              </div>
+            </div>
+            <div class="flex items-start">
+              <div class="w-8 h-8 rounded-full gradient-bg flex items-center justify-center mr-4 mt-1 flex-shrink-0"><i data-feather="pie-chart" class="w-4 h-4 text-white"></i></div>
+              <div>
+                <h4 class="font-bold text-lg mb-2">Valuation Models</h4>
+                <p class="text-gray-600">Built DCF and multiples with sensitivity + scenarios.</p>
+              </div>
+            </div>
+            <div class="flex items-start">
+              <div class="w-8 h-8 rounded-full gradient-bg flex items-center justify-center mr-4 mt-1 flex-shrink-0"><i data-feather="user-check" class="w-4 h-4 text-white"></i></div>
+              <div>
+                <h4 class="font-bold text-lg mb-2">Mentorship</h4>
+                <p class="text-gray-600">Refined approach with guidance from RHB analyst.</p>
+              </div>
+            </div>
+            <div class="flex items-start">
+              <div class="w-8 h-8 rounded-full gradient-bg flex items-center justify-center mr-4 mt-1 flex-shrink-0"><i data-feather="target" class="w-4 h-4 text-white"></i></div>
+              <div>
+                <h4 class="font-bold text-lg mb-2">Trading Simulation</h4>
+                <p class="text-gray-600">Managing RM100k paper portfolio; aiming top 3.</p>
+              </div>
+            </div>
+          </div>
+          <div class="mt-8 pt-6 border-t border-gray-100">
+            <div class="flex flex-wrap gap-3">
+              <span class="skill-badge px-4 py-2 rounded-full">Financial Modeling</span>
+              <span class="skill-badge px-4 py-2 rounded-full">DCF Valuation</span>
+              <span class="skill-badge px-4 py-2 rounded-full">Equity Research</span>
+              <span class="skill-badge px-4 py-2 rounded-full">Portfolio Management</span>
+              <span class="skill-badge px-4 py-2 rounded-full">Team Leadership</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Education Section -->
+  <section id="education" class="py-24 relative overflow-hidden bg-gradient-to-br from-gray-50 to-indigo-50">
+    <div class="absolute top-0 left-0 w-1/2 h-full bg-gradient-to-r from-indigo-100 to-transparent opacity-20 -z-1"></div>
+    <div class="absolute top-0 right-0 w-96 h-96 rounded-full gradient-bg opacity-10 filter blur-3xl"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-20">
+        <h2 class="text-4xl font-bold mb-6"><span class="gradient-text">ACADEMIC EXCELLENCE</span></h2>
+        <div class="w-24 h-1.5 gradient-bg mx-auto rounded-full mb-8"></div>
+        <p class="text-xl text-gray-600 max-w-3xl mx-auto">Building a strong foundation in fintech and corporate governance.</p>
+      </div>
+      <div class="flex flex-col lg:flex-row gap-12">
+        <!-- Left Column -->
+        <div class="lg:w-1/2">
+          <div class="gradient-border p-8 rounded-xl bg-white shadow-md h-full">
+            <div class="flex items-center mb-8">
+              <div class="w-16 h-16 mr-6 overflow-hidden rounded-xl bg-white shadow-sm border">
+                <img src="file:///C:/Users/Shannon04/Desktop/CODING/JOBBERS/UTAR.jpg" alt="UTAR logo" class="w-full h-full object-contain p-1" />
+              </div>
+              <div>
+                <h3 class="text-2xl font-bold">Universiti Tunku Abdul Rahman (UTAR)</h3>
+                <p class="text-gray-600">Bachelor of Finance (Financial Technology)</p>
+              </div>
+            </div>
+            <div class="space-y-4">
+              <div class="flex items-center">
+                <div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center mr-4"><i data-feather="calendar" class="w-4 h-4 text-blue-600"></i></div>
+                <div>
+                  <p class="font-bold">2023 – 2026</p>
+                  <p class="text-gray-600">Expected Graduation</p>
+                </div>
+              </div>
+              <div class="flex items-center">
+                <div class="w-8 h-8 rounded-full bg-purple-100 flex items-center justify-center mr-4"><i data-feather="award" class="w-4 h-4 text-purple-600"></i></div>
+                <div>
+                  <p class="font-bold">GPA 3.94</p>
+                  <p class="text-gray-600">President's List (every semester, ≥3.85 each)</p>
+                </div>
+              </div>
+              <div class="flex items-center">
+                <div class="w-8 h-8 rounded-full bg-pink-100 flex items-center justify-center mr-4"><i data-feather="star" class="w-4 h-4 text-pink-600"></i></div>
+                <div>
+                  <p class="font-bold">SPM 7As | UEC 6A1s</p>
+                  <p class="text-gray-600">Pre-University Excellence</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Right Column -->
+        <div class="lg:w-1/2">
+          <div class="gradient-border p-8 rounded-xl bg-white shadow-md h-full">
+            <h3 class="text-2xl font-bold mb-8 gradient-text">Academic Highlights</h3>
+            <div class="space-y-8">
+              <div class="flex items-start">
+                <div class="flex-shrink-0"><div class="w-12 h-12 rounded-xl gradient-bg flex items-center justify-center mr-6"><i data-feather="award" class="w-6 h-6 text-white"></i></div></div>
+                <div>
+                  <h4 class="font-bold text-xl mb-2">President's List Honors</h4>
+                  <p class="text-gray-600">Maintained ≥3.85 GPA every semester; top performer in cohort.</p>
+                </div>
+              </div>
+              <div class="flex items-start">
+                <div class="flex-shrink-0"><div class="w-12 h-12 rounded-xl gradient-bg flex items-center justify-center mr-6"><i data-feather="book-open" class="w-6 h-6 text-white"></i></div></div>
+                <div>
+                  <h4 class="font-bold text-xl mb-2">Course Highlights</h4>
+                  <p class="text-gray-600 mb-2">Programming for FinTech, Cryptocurrency, Corporate Finance.</p>
+                  <div class="flex flex-wrap gap-2">
+                    <span class="bg-blue-50 text-blue-600 text-xs px-3 py-1 rounded-full">Programming for FinTech</span>
+                    <span class="bg-purple-50 text-purple-600 text-xs px-3 py-1 rounded-full">Cryptocurrency</span>
+                    <span class="bg-pink-50 text-pink-600 text-xs px-3 py-1 rounded-full">Corporate Finance</span>
+                  </div>
+                </div>
+              </div>
+              <div class="flex items-start">
+                <div class="flex-shrink-0"><div class="w-12 h-12 rounded-xl gradient-bg flex items-center justify-center mr-6"><i data-feather="bar-chart-2" class="w-6 h-6 text-white"></i></div></div>
+                <div>
+                  <h4 class="font-bold text-xl mb-2">Research Focus</h4>
+                  <p class="text-gray-600">Final Year Project: <em>Corporate Governance, Stakeholder Scrutiny and Greenwashing</em> — examining the moderating role of stakeholder scrutiny in CG-GW (ASEAN-5 + China).</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="py-24 bg-white relative overflow-hidden">
+    <div class="absolute top-0 left-0 w-full h-32 -translate-y-full">
+      <svg viewBox="0 0 1440 120" preserveAspectRatio="none"><path d="M0,0 L1440,0 L1440,120 C1200,0 600,120 0,120 Z" fill="#ffffff"></path></svg>
+    </div>
+    <div class="absolute -right-40 -bottom-40 w-80 h-80 rounded-full gradient-bg opacity-10 filter blur-3xl"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-20">
+        <h2 class="text-4xl font-bold mb-6"><span class="gradient-text">SKILLS MASTERY</span></h2>
+        <div class="w-24 h-1.5 gradient-bg mx-auto rounded-full mb-8"></div>
+        <p class="text-xl text-gray-600 max-w-3xl mx-auto">A dynamic skillset bridging finance and technology for practical outcomes.</p>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+        <!-- Technical Skills -->
+        <div class="gradient-border p-8 rounded-xl bg-white shadow-md">
+          <div class="flex items-center mb-8">
+            <div class="w-12 h-12 rounded-xl gradient-bg flex items-center justify-center mr-4"><i data-feather="code" class="w-6 h-6 text-white"></i></div>
+            <h3 class="text-2xl font-bold gradient-text">Technical Skills</h3>
+          </div>
+          <div class="space-y-6">
+            <div>
+              <div class="flex justify-between mb-2"><span class="font-medium">Financial Modeling</span><span class="font-bold text-blue-600">Intermediate</span></div>
+              <div class="w-full bg-gray-200 rounded-full h-2.5"><div class="bg-blue-600 h-2.5 rounded-full" style="width: 70%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-2"><span class="font-medium">Python</span><span class="font-bold text-purple-600">Intermediate</span></div>
+              <div class="w-full bg-gray-200 rounded-full h-2.5"><div class="bg-purple-600 h-2.5 rounded-full" style="width: 70%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-2"><span class="font-medium">SAP ERP</span><span class="font-bold text-indigo-600">Proficient</span></div>
+              <div class="w-full bg-gray-200 rounded-full h-2.5"><div class="bg-indigo-600 h-2.5 rounded-full" style="width: 75%"></div></div>
+            </div>
+            <div>
+              <div class="flex justify-between mb-2"><span class="font-medium">Power Query/VBA</span><span class="font-bold text-pink-600">Advanced</span></div>
+              <div class="w-full bg-gray-200 rounded-full h-2.5"><div class="bg-pink-600 h-2.5 rounded-full" style="width: 85%"></div></div>
+            </div>
+            <div class="mt-8">
+              <h4 class="font-bold mb-4">Additional Technical Skills</h4>
+              <div class="flex flex-wrap gap-3">
+                <span class="skill-badge px-4 py-2 rounded-full">Microsoft Office</span>
+                <span class="skill-badge px-4 py-2 rounded-full">EViews</span>
+                <span class="skill-badge px-4 py-2 rounded-full">TradingView</span>
+                <span class="skill-badge px-4 py-2 rounded-full">LSEG</span>
+                <span class="skill-badge px-4 py-2 rounded-full">Data Analysis</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Personal Qualities -->
+        <div class="gradient-border p-8 rounded-xl bg-white shadow-md">
+          <div class="flex items-center mb-8">
+            <div class="w-12 h-12 rounded-xl gradient-bg flex items-center justify-center mr-4"><i data-feather="heart" class="w-6 h-6 text-white"></i></div>
+            <h3 class="text-2xl font-bold gradient-text">Personal Qualities</h3>
+          </div>
+          <div class="space-y-6">
+            <div class="flex items-center"><i data-feather="zap" class="w-6 h-6 text-blue-600 mr-3"></i><span>Adaptability in fast-paced environments</span></div>
+            <div class="flex items-center"><i data-feather="users" class="w-6 h-6 text-purple-600 mr-3"></i><span>Effective team leadership and collaboration</span></div>
+            <div class="flex items-center"><i data-feather="activity" class="w-6 h-6 text-indigo-600 mr-3"></i><span>Proactive; complete tasks ahead of schedule</span></div>
+            <div class="flex items-center"><i data-feather="book-open" class="w-6 h-6 text-pink-600 mr-3"></i><span>Rapid learner who quickly applies new skills</span></div>
+            <div class="flex items-center"><i data-feather="target" class="w-6 h-6 text-green-600 mr-3"></i><span>Curious, self-driven; manage multiple tasks</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-24 bg-gradient-to-br from-gray-900 to-blue-900 text-white relative overflow-hidden">
+    <div class="absolute top-0 left-0 w-full h-full opacity-10">
+      <div class="absolute top-1/4 left-1/4 w-64 h-64 rounded-full bg-blue-500 opacity-20 filter blur-3xl"></div>
+      <div class="absolute bottom-1/4 right-1/4 w-64 h-64 rounded-full bg-purple-500 opacity-20 filter blur-3xl"></div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="text-center mb-20">
+        <h2 class="text-4xl font-bold mb-6"><span class="gradient-text">LET'S CONNECT</span></h2>
+        <div class="w-24 h-1.5 bg-white mx-auto rounded-full mb-8"></div>
+        <p class="text-xl text-gray-300 max-w-3xl mx-auto">Ready to discuss fintech, corporate governance research, or opportunities?</p>
+      </div>
+      <div class="flex flex-col lg:flex-row gap-12">
+        <!-- Contact Info -->
+        <div class="lg:w-1/2">
+          <div class="gradient-border p-8 rounded-xl bg-gray-800 shadow-lg">
+            <h3 class="text-2xl font-bold mb-8 text-white">Contact Details</h3>
+            <div class="space-y-8">
+              <div class="flex items-center">
+                <div class="w-12 h-12 rounded-xl gradient-bg flex items-center justify-center mr-6"><i data-feather="mail" class="w-6 h-6 text-white"></i></div>
+                <div>
+                  <p class="text-gray-400">Email</p>
+                  <a href="mailto:shannonminhao04@gmail.com" class="text-xl font-bold text-white hover:text-blue-300 transition">shannonminhao04@gmail.com</a>
+                </div>
+              </div>
+              <div class="flex items-center">
+                <div class="w-12 h-12 rounded-xl gradient-bg flex items-center justify-center mr-6"><i data-feather="phone" class="w-6 h-6 text-white"></i></div>
+                <div>
+                  <p class="text-gray-400">Phone</p>
+                  <!-- UPDATED tel: to call you directly -->
+                  <a href="tel:+601153473238" class="text-xl font-bold text-white hover:text-blue-300 transition">+60&nbsp;11-53473238</a>
+                </div>
+              </div>
+              <div class="flex items-center">
+                <div class="w-12 h-12 rounded-xl gradient-bg flex items-center justify-center mr-6"><i data-feather="map-pin" class="w-6 h-6 text-white"></i></div>
+                <div>
+                  <p class="text-gray-400">Location</p>
+                  <p class="text-xl font-bold text-white">Puchong, Selangor, Malaysia</p>
+                </div>
+              </div>
+              <div class="flex items-center">
+                <div class="w-12 h-12 rounded-xl gradient-bg flex items-center justify-center mr-6"><i data-feather="linkedin" class="w-6 h-6 text-white"></i></div>
+                <div>
+                  <p class="text-gray-400">LinkedIn</p>
+                  <a href="https://www.linkedin.com/in/shannon-min-hao-ong-40a037301/" target="_blank" rel="noopener noreferrer" class="text-xl font-bold text-white hover:text-blue-300 transition">linkedin.com/in/shannon-min-hao-ong</a>
+                </div>
+              </div>
+            </div>
+            <div class="mt-12">
+              <h4 class="font-bold text-lg mb-6">Connect With Me</h4>
+              <div class="flex space-x-6">
+                <a href="https://www.linkedin.com/in/shannon-min-hao-ong-40a037301/" target="_blank" rel="noopener noreferrer" class="social-icon w-12 h-12 rounded-full bg-gray-700 flex items-center justify-center text-white hover:bg-blue-600 transition-all duration-300"><i data-feather="linkedin" class="w-6 h-6"></i></a>
+                <a href="mailto:shannonminhao04@gmail.com" class="social-icon w-12 h-12 rounded-full bg-gray-700 flex items-center justify-center text-white hover:bg-red-500 transition-all duration-300"><i data-feather="mail" class="w-6 h-6"></i></a>
+                <!-- UPDATED phone icon to call you -->
+                <a href="tel:+601153473238" class="social-icon w-12 h-12 rounded-full bg-gray-700 flex items-center justify-center text-white hover:bg-green-500 transition-all duration-300"><i data-feather="phone" class="w-6 h-6"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- Contact Form -->
+        <div class="lg:w-1/2">
+          <form id="contactForm" class="space-y-6">
+            <div>
+              <label for="name" class="block text-sm font-medium text-gray-300 mb-2">Full Name</label>
+              <input id="name" type="text" class="w-full px-6 py-4 rounded-xl bg-gray-800 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-white placeholder-gray-500" placeholder="Your name" />
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label for="email" class="block text-sm font-medium text-gray-300 mb-2">Email Address</label>
+                <input id="email" type="email" class="w-full px-6 py-4 rounded-xl bg-gray-800 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-white placeholder-gray-500" placeholder="you@example.com" />
+              </div>
+              <div>
+                <label for="phone" class="block text-sm font-medium text-gray-300 mb-2">Phone Number</label>
+                <input id="phone" type="tel" class="w-full px-6 py-4 rounded-xl bg-gray-800 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-white placeholder-gray-500" placeholder="+60 11-XXXX XXXX" />
+              </div>
+            </div>
+            <div>
+              <label for="subject" class="block text-sm font-medium text-gray-300 mb-2">Subject</label>
+              <select id="subject" class="w-full px-6 py-4 rounded-xl bg-gray-800 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-white">
+                <option value="">Select a topic</option>
+                <option value="opportunity">Career Opportunity</option>
+                <option value="collaboration">Project Collaboration</option>
+                <option value="consulting">Consulting Inquiry</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+            <div>
+              <label for="message" class="block text-sm font-medium text-gray-300 mb-2">Your Message</label>
+              <textarea id="message" rows="5" class="w-full px-6 py-4 rounded-xl bg-gray-800 border border-gray-700 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-white placeholder-gray-500" placeholder="Write your message here..."></textarea>
+            </div>
+            <button type="submit" class="w-full gradient-bg text-white px-8 py-4 rounded-xl font-bold hover:opacity-90 transition-all duration-300 transform hover:-translate-y-1 shadow-xl flex items-center justify-center">
+              <span>Send Message</span>
+              <i data-feather="send" class="ml-3 w-5 h-5"></i>
+            </button>
+          </form>
+          <div class="mt-8 p-6 rounded-xl bg-gray-800 border border-gray-700">
+            <div class="flex items-center">
+              <div class="w-12 h-12 rounded-full gradient-bg flex items-center justify-center mr-4"><i data-feather="clock" class="w-6 h-6 text-white"></i></div>
+              <div>
+                <h4 class="font-bold text-white">Response Time</h4>
+                <p class="text-gray-400">Typically replies within 24 hours</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-gray-900 text-white py-16 border-t border-gray-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row justify-between items-center">
+        <div class="mb-8 md:mb-0 text-center md:text-left">
+          <h3 class="text-2xl font-bold">Ong Min Hao</h3>
+          <p class="text-gray-400 mt-2 text-lg">FinTech Innovator &amp; Financial Analyst</p>
+          <div class="mt-4 flex justify-center md:justify-start space-x-4">
+            <a href="https://www.linkedin.com/in/shannon-min-hao-ong-40a037301/" target="_blank" rel="noopener noreferrer" class="social-icon w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-white hover:bg-blue-600 transition-all duration-300"><i data-feather="linkedin" class="w-5 h-5"></i></a>
+            <a href="mailto:shannonminhao04@gmail.com" class="social-icon w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-white hover:bg-red-500 transition-all duration-300"><i data-feather="mail" class="w-5 h-5"></i></a>
+            <!-- UPDATED footer phone icon to call you -->
+            <a href="tel:+601153473238" class="social-icon w-10 h-10 rounded-full bg-gray-800 flex items-center justify-center text-white hover:bg-green-500 transition-all duration-300"><i data-feather="phone" class="w-5 h-5"></i></a>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-8 md:gap-16">
+          <div>
+            <h4 class="font-bold text-lg mb-4">Navigation</h4>
+            <ul class="space-y-2">
+              <li><a href="#about" class="text-gray-400 hover:text-white transition">About</a></li>
+              <li><a href="#experience" class="text-gray-400 hover:text-white transition">Experience</a></li>
+              <li><a href="#education" class="text-gray-400 hover:text-white transition">Education</a></li>
+              <li><a href="#skills" class="text-gray-400 hover:text-white transition">Skills</a></li>
+              <li><a href="#contact" class="text-gray-400 hover:text-white transition">Contact</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-bold text-lg mb-4">Resources</h4>
+            <ul class="space-y-2">
+              <li><a href="#" class="text-gray-400 hover:text-white transition">Projects</a></li>
+              <li><a href="#" class="text-gray-400 hover:text-white transition">Blog</a></li>
+              <li><a href="#" class="text-gray-400 hover:text-white transition">Research</a></li>
+            </ul>
+          </div>
+          <div class="col-span-2 md:col-span-1">
+            <h4 class="font-bold text-lg mb-4">Newsletter</h4>
+            <p class="text-gray-400 mb-4">Subscribe for fintech & governance insights</p>
+            <form class="flex">
+              <input type="email" placeholder="Your email" class="px-4 py-2 rounded-l-lg bg-gray-800 text-white focus:outline-none focus:ring-2 focus:ring-blue-500 w-full" />
+              <button type="submit" class="gradient-bg text-white px-4 py-2 rounded-r-lg hover:opacity-90 transition"><i data-feather="send" class="w-5 h-5"></i></button>
+            </form>
+          </div>
+        </div>
+      </div>
+      <div class="mt-12 pt-8 border-t border-gray-800">
+        <div class="flex flex-col md:flex-row justify-between items-center">
+          <p class="text-gray-400 mb-4 md:mb-0">© 2026 Ong Min Hao. All rights reserved.</p>
+          <div class="flex space-x-6">
+            <a href="#" class="text-gray-400 hover:text-white transition">Privacy Policy</a>
+            <a href="#" class="text-gray-400 hover:text-white transition">Terms of Service</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Action Buttons -->
+  <div class="fixed bottom-8 right-8 space-y-4">
+    <a href="#contact" class="w-14 h-14 gradient-bg text-white rounded-full shadow-2xl flex items-center justify-center hover:opacity-90 transition-all duration-300 transform hover:-translate-y-1"><i data-feather="mail" class="w-6 h-6"></i></a>
+    <a href="#" class="w-14 h-14 bg-gray-800 text-white rounded-full shadow-2xl flex items-center justify-center hover:bg-gray-700 transition-all duration-300 transform hover:-translate-y-1"><i data-feather="arrow-up" class="w-6 h-6"></i></a>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    // Mobile menu toggle
+    document.getElementById('menuBtn')?.addEventListener('click', function() {
+      document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+
+    // Smooth scrolling for anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        const href = this.getAttribute('href');
+        if (href && href !== '#') {
+          e.preventDefault();
+          document.querySelector(href).scrollIntoView({ behavior: 'smooth' });
+          const mm = document.getElementById('mobileMenu');
+          if (mm && !mm.classList.contains('hidden')) mm.classList.add('hidden');
+        }
+      });
+    });
+
+    // Initialize feather icons
+    feather.replace();
+
+    // CONTACT FORM -> open email client with prefilled data
+    const contactForm = document.getElementById('contactForm');
+    if (contactForm) {
+      contactForm.addEventListener('submit', function(e) {
+        e.preventDefault();
+
+        const name = document.getElementById('name')?.value.trim() || '';
+        const email = document.getElementById('email')?.value.trim() || '';
+        const phone = document.getElementById('phone')?.value.trim() || '';
+        const subjectSelect = document.getElementById('subject');
+        const message = document.getElementById('message')?.value.trim() || '';
+
+        const subjectText = subjectSelect && subjectSelect.value
+          ? subjectSelect.options[subjectSelect.selectedIndex].text
+          : 'New message from portfolio site';
+
+        const bodyLines = [
+          'Name: ' + name,
+          'Email: ' + email,
+          'Phone: ' + phone,
+          '',
+          'Message:',
+          message
+        ];
+
+        const mailtoLink =
+          'mailto:shannonminhao04@gmail.com' +
+          '?subject=' + encodeURIComponent(subjectText) +
+          '&body=' + encodeURIComponent(bodyLines.join('\\n'));
+
+        window.location.href = mailtoLink;
+      });
+    }
+  </script>
+</body>
+</html>
